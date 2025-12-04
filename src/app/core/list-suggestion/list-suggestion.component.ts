@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Suggestion } from '../../models/suggestion';
 
 @Component({
@@ -63,6 +64,8 @@ export class ListSuggestionComponent implements OnInit {
     }
   ];
 
+  constructor(private router: Router) {}
+
   ngOnInit() {
     this.filteredSuggestions = [...this.suggestions];
   }
@@ -90,5 +93,9 @@ export class ListSuggestionComponent implements OnInit {
 
   isRejected(status: string): boolean {
     return status === 'refusee';
+  }
+
+  onViewDetails(id: number): void {
+    this.router.navigate(['/suggestions', id]);
   }
 }

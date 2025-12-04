@@ -103,6 +103,16 @@
             {{ suggestion.isFavorite ? 'Favori' : 'Favoris' }}
           </span>
         </button>
+
+        <!-- Bouton Détails -->
+        <button 
+          class="action-btn details-btn" 
+          (click)="onViewDetails(suggestion.id)"
+          title="Voir les détails"
+        >
+          <i class="icon-details">👁️</i>
+          <span>Détails</span>
+        </button>
       </div>
 
       <!-- Message pour les suggestions refusées -->
